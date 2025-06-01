@@ -1,0 +1,34 @@
+/* frontend/src/components/Sidebar.css */
+
+.sidebar {
+  background-color: #f4f4f4;
+  height: 100vh;
+  transition: width 0.3s ease;
+  border-right: 1px solid #ddd; /* Add a border to differentiate the sidebar */
+}
+
+.sidebar.open {
+  width: 240px;
+}
+
+.sidebar.closed {
+  width: 60px;
+}
+
+.sidebar .MuiListItemButton-root {
+  padding-left: 24px;
+}
+
+.sidebar .MuiListItemIcon-root {
+  min-width: 40px;
+}
+
+.sidebar .MuiTypography-root {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  margin-left: 16px; /* Add some space between icon and text */
+}
+
+.sidebar.closed .MuiTypography-root {
+  opacity: 0;
+}

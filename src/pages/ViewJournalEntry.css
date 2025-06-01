@@ -1,0 +1,54 @@
+/* ViewJournalEntry.css */
+.container {
+  padding: 16px;
+}
+
+.breadcrumbs {
+  margin-bottom: 16px;
+}
+
+.typography-h4 {
+  margin-bottom: 16px;
+}
+
+.typography-body2 {
+  margin-bottom: 24px;
+  color: #757575;
+}
+
+.typography-body1 {
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap; /* Ensure that newlines in the content are respected */
+  background-color: #fdf6e3; /* Light background similar to journal card */
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.journal-content {
+  margin-top: 24px;
+  background-color: #fdf6e3; /* Matching the background color of the journal card */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 8px;
+  }
+
+  .typography-h4 {
+    font-size: 24px;
+  }
+
+  .typography-body2 {
+    font-size: 14px;
+  }
+
+  .typography-body1 {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,26 @@
+/* frontend/src/components/ProfileSections.css */
+
+.profile-container {
+  padding: 20px;
+  background-color: #f5f5dc; /* Beige paper color */
+  border: 1px solid #8b4513; /* Brown border */
+  border-radius: 8px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.profile-heading {
+  font-family: 'Georgia', serif;
+  color: #8b4513; /* Brown color */
+}
+
+.profile-form {
+  margin-top: 20px;
+}
+
+.profile-form .MuiTextField-root {
+  margin-bottom: 20px;
+}
+
+.profile-form .MuiButton-containedPrimary {
+  background-color: #8b4513;
+}

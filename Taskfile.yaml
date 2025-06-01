@@ -1,0 +1,95 @@
+version: "3"
+
+vars:
+  IMAGE_NAME: frontend
+  LOCAL_TAG: "{{.IMAGE_NAME}}:local"
+  OUTPUT_TAR: "{{.IMAGE_NAME}}_amd64.tar.xz"
+  GHCR_USER: adamfordyce11
+  GHCR_REPO: "ghcr.io/{{.GHCR_USER}}/{{.IMAGE_NAME}}"
+  DOCKER_CONFIG: ".docker-config"
+
+tasks:
+
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  install:
+    desc: Install root-level NPM dependencies
+    cmds:
+      - npm ci
+
+  build:frontend:
+    desc: Run full frontend build including webpack and React
+    cmds:
+      - task npx:webpack
+      - task npm:build
+
+  npx:webpack:
+    desc: Build static JS with Webpack for production
+    cmds:
+      - |
+        pushd static/js &>/dev/null
+        npm ci
+        npx webpack --mode=production
+        cp dist/bundle.js app.js
+        popd &>/dev/null
+    sources:
+      - static/js/**/*.js
+    generates:
+      - static/js/dist/bundle.js
+    silent: true
+    internal: true
+
+  npm:build:
+    desc: Build the frontend React app for production
+    cmds:
+      - |
+        pushd src &>/dev/null
+        npm ci
+        npm run build
+        rm -rf static/build
+        cp -r build static/
+        popd &>/dev/null
+    sources:
+      - "**/*.js"
+      - "**/*.jsx"
+    generates:
+      - static/build
+    silent: true
+    internal: true
+
+  serve:local:
+    desc: Run the local development server
+    cmds:
+      - npm start
+
+  build:image:
+    desc: Build local Docker image
+    cmds:
+      - docker build -t {{.LOCAL_TAG}} .
+
+  build:amd64-tar:
+    desc: Build amd64 Docker image and export as tar.xz
+    cmds:
+      - docker buildx build \
+          --platform linux/amd64 \
+          --output type=docker,name={{.LOCAL_TAG}} | docker load
+      - docker save {{.LOCAL_TAG}} | xz -c > {{.OUTPUT_TAR}}
+
+  login:ghcr:
+    desc: Log in to GitHub Container Registry
+    cmds:
+      - mkdir -p $DOCKER_CONFIG
+      - echo '{"auths":{"ghcr.io":{"auth":"'$(echo -n "$GHCR_USER:$GHCR_PAT" | base64)'"}}}' > $DOCKER_CONFIG/config.json
+
+  push:ghcr:
+    desc: Build and push multi-arch image to GHCR
+    cmds:
+      - docker buildx build \
+          --platform linux/arm64,linux/amd64 \
+          --tag {{.GHCR_REPO}}:latest \
+          --push \
+          .
+

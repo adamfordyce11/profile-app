@@ -1,0 +1,30 @@
+/* NewJournalEntry.css */
+.container {
+  background-color: #fdf6e3; /* Light paper-like color */
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.ql-container {
+  min-height: 300px;
+  font-family: 'Georgia, serif';
+  font-size: 16px;
+  background-color: #fff;
+  border-radius: 10px;
+}
+
+.ql-toolbar {
+  background-color: #f5deb3; /* Light brown color */
+  border-radius: 10px 10px 0 0;
+}
+
+button {
+  background-color: #8B4513; /* Brown color */
+  color: #fff;
+}
+
+button:hover {
+  background-color: #A0522D; /* SaddleBrown color */
+}
